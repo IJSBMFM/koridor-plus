@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иконки Коридор+</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#070a18;color:#eaf0ff;font-family:system-ui,sans-serif;padding:24px;text-align:center}
+h1{font-size:20px;margin:0}
+p{color:#93a0c8;margin:0;max-width:420px}
+canvas{width:160px;height:160px;border-radius:28px;box-shadow:0 14px 50px -12px #000}
+button{border:0;border-radius:12px;padding:12px 18px;margin:4px;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(100deg,#ffb020,#ff6a2a);color:#20140a}
+</style>
+</head>
+<body>
+<h1>Иконки приложения</h1>
+<p>Нажми обе кнопки — скачаются два файла. Потом загрузи их в репозиторий через Add file → Upload files.</p>
+<canvas id="preview" width="512" height="512"></canvas>
+<div>
+<button id="b512">Скачать icon-512.png</button>
+<button id="b192">Скачать icon-192.png</button>
+</div>
+<script>
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function paint(x,size){
+var bg=x.createLinearGradient(0,0,size,size);
+bg.addColorStop(0,'#161f47');bg.addColorStop(1,'#070a18');
+x.fillStyle=bg;x.fillRect(0,0,size,size);
+var s=size*0.56/32,off=(size-32*s)/2;
+x.save();x.translate(off,off);x.scale(s,s);
+var g=x.createLinearGradient(0,0,32,32);
+g.addColorStop(0,'#ffb020');g.addColorStop(0.5,'#ff3df0');g.addColorStop(1,'#22e0ff');
+x.strokeStyle=g;x.lineCap='round';x.lineJoin='round';
+x.lineWidth=2;rr(x,1.5,1.5,29,29,8);x.stroke();
+x.lineWidth=2.6;x.stroke(new Path2D('M7 12h9M16 12v10M22 7v9'));
+x.fillStyle='#ffb020';x.beginPath();x.arc(10,22,2.6,0,7);x.fill();
+x.fillStyle='#22e0ff';x.beginPath();x.arc(23,22,2.2,0,7);x.fill();
+x.restore();
+}
+paint(document.getElementById('preview').getContext('2d'),512);
+function save(size,name){
+var c=document.createElement('canvas');c.width=size;c.height=size;
+paint(c.getContext('2d'),size);
+c.toBlob(function(b){
+var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+},'image/png');
+}
+document.getElementById('b512').onclick=function(){save(512,'icon-512.png');};
+document.getElementById('b192').onclick=function(){save(192,'icon-192.png');};
+</script>
+</body>
+</html>
