@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.ijsbmfm.koridorplus",
+        "sha256_cert_fingerprints": ["94:C0:01:BF:11:11:36:26:71:69:05:5B:E6:30:0B:FB:24:30:D7:80:2E:66:D9:BC:AE:B1:64:7E:35:48:3D:99"]
+      }
+    }]
